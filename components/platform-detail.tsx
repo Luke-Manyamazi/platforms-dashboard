@@ -15,6 +15,7 @@ import {
   Leaf,
   Mail,
   Server,
+  Database,
   HelpCircle,
   ExternalLink,
   Copy,
@@ -34,6 +35,7 @@ const ICONS: Record<string, LucideIcon> = {
   agromonitoring: Leaf,
   emailjs: Mail,
   afrihost: Server,
+  supabase: Database,
 };
 
 const DEEP_LINKS: Record<string, { label: string; url: string }[]> = {
@@ -91,6 +93,12 @@ const DEEP_LINKS: Record<string, { label: string; url: string }[]> = {
     { label: 'Support', url: 'https://my.afrihost.com/support' },
     { label: 'Billing', url: 'https://my.afrihost.com/billing' },
   ],
+  supabase: [
+    { label: 'Projects', url: 'https://supabase.com/dashboard/projects' },
+    { label: 'Organizations', url: 'https://supabase.com/dashboard/organizations' },
+    { label: 'Billing', url: 'https://supabase.com/dashboard/org' },
+    { label: 'API Docs', url: 'https://supabase.com/docs' },
+  ],
 };
 
 const SETUP_GUIDES: Record<string, { step: string; detail: string }[]> = {
@@ -131,6 +139,11 @@ const SETUP_GUIDES: Record<string, { step: string; detail: string }[]> = {
   ],
   afrihost: [
     { step: 'No setup needed', detail: 'Afrihost is monitored via a connectivity ping only.' },
+  ],
+  supabase: [
+    { step: 'Go to supabase.com/dashboard/account/tokens', detail: 'Sign in to your Supabase account first.' },
+    { step: 'Create a personal access token', detail: 'Give it a name like "Dashboard".' },
+    { step: 'Copy and add to .env.local', detail: 'SUPABASE_ACCESS_TOKEN=sbp_...' },
   ],
 };
 

@@ -8,6 +8,7 @@ import {
   Leaf,
   Mail,
   Server,
+  Database,
   HelpCircle,
   ChevronRight,
 } from 'lucide-react';
@@ -23,6 +24,7 @@ const ICONS: Record<string, LucideIcon> = {
   agromonitoring: Leaf,
   emailjs: Mail,
   afrihost: Server,
+  supabase: Database,
 };
 
 const PLATFORM_STATUS = {

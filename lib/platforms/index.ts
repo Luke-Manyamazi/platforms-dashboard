@@ -6,6 +6,7 @@ import { fetchAWS } from './aws';
 import { fetchAgroMonitoring } from './agromonitoring';
 import { fetchEmailJS } from './emailjs';
 import { fetchAfrihost } from './afrihost';
+import { fetchSupabase } from './supabase';
 import type { PlatformData } from './types';
 
 export type { PlatformData };
@@ -20,6 +21,7 @@ export async function fetchAllPlatforms(): Promise<PlatformData[]> {
     fetchAgroMonitoring(),
     fetchEmailJS(),
     fetchAfrihost(),
+    fetchSupabase(),
   ]);
 
   return results.map((r, i) => {
