@@ -101,6 +101,15 @@ export function Dashboard({ initialData, serverTime }: DashboardProps) {
           <p className="mt-1.5 text-sm text-zinc-500">
             Click any card to see details, quick links, and setup guides.
           </p>
+          <div className="mt-5 max-w-4xl border-l-2 border-emerald-500/40 pl-4 sm:pl-5">
+            <p className="text-sm leading-6 text-zinc-400">
+              This dashboard gives you one place to monitor the services your applications depend on, so you can spot interruptions early and understand which systems may affect deployments, data, authentication, communication, or hosting.{' '}
+              <span className="text-zinc-300">Online</span> means the latest check succeeded and the service responded normally.{' '}
+              <span className="text-amber-300">Warning</span> means the service responded, but something needs attention, such as limited access or a degraded project.{' '}
+              <span className="text-red-300">Error</span> means the check failed, which may affect the workloads or features using that platform.{' '}
+              <span className="text-zinc-300">Setup required</span> means the dashboard cannot check the service until its API credentials are added.
+            </p>
+          </div>
         </div>
 
         {/* Mobile summary */}
