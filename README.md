@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Platforms Dashboard
 
-## Getting Started
+An at-a-glance infrastructure monitor for the services behind your applications. Platforms Dashboard checks connected providers from one place, surfaces project and service health, and gives you quick links and setup guidance when something needs attention.
 
-First, run the development server:
+## Why it exists
+
+Modern applications often depend on several cloud platforms at once. A deployment provider can be online while a database, authentication service, email provider, or hosting account is unavailable or misconfigured. This dashboard makes those dependencies visible in one operational view, so problems are easier to spot before they become confusing user-facing failures.
+
+## What it monitors
+
+The dashboard currently supports:
+
+- Vercel projects and recent deployment health
+- Netlify sites and published deploys
+- Anthropic model availability
+- Firebase and Google Cloud projects
+- AWS account connectivity and common services
+- Agro Monitoring fields
+- EmailJS and Afrihost service reachability
+- Supabase projects and project health
+
+Each card reports one of these states:
+
+- **Online**: the latest provider check succeeded.
+- **Warning**: the provider responded, but access or project health needs attention.
+- **Error**: the provider check failed and dependent features may be affected.
+- **Setup required**: credentials have not been configured for that provider.
+
+Click a card to view its metrics, projects, quick links, and setup guide.
+
+## Getting started
+
+### Requirements
+
+- Node.js 20+
+- npm
+
+### Install and run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy the provider credentials you need into `.env.local`. Providers without credentials remain visible as **Setup required**.
 
-## Learn More
+```env
+VERCEL_API_TOKEN=...
+NETLIFY_ACCESS_TOKEN=...
+ANTHROPIC_API_KEY=...
+FIREBASE_SERVICE_ACCOUNT_JSON=...
+AWS_ACCESS_KEY_ID=...
+AWS_SECRET_ACCESS_KEY=...
+AWS_REGION=us-east-1
+AGROMONITORING_API_KEY=...
+SUPABASE_ACCESS_TOKEN=...
+```
 
-To learn more about Next.js, take a look at the following resources:
+EmailJS and Afrihost use reachability checks and do not require API credentials.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev      # Start the development server
+npm run lint     # Run ESLint
+npx tsc --noEmit # Run TypeScript validation
+npm run build    # Create a production build
+```
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application is a Next.js App Router project and can be deployed directly to Vercel. Configure the required environment variables in the Vercel project settings before deploying so server-side provider checks can authenticate in production.
