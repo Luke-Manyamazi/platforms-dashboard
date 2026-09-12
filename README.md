@@ -1,32 +1,52 @@
 # Platforms Dashboard
 
-An at-a-glance infrastructure monitor for the services behind your applications. Platforms Dashboard checks connected providers from one place, surfaces project and service health, and gives you quick links and setup guidance when something needs attention.
+A full-stack operational dashboard for monitoring the health and connectivity of the cloud services that support your applications.
 
-## Why it exists
+## Overview
 
-Modern applications often depend on several cloud platforms at once. A deployment provider can be online while a database, authentication service, email provider, or hosting account is unavailable or misconfigured. This dashboard makes those dependencies visible in one operational view, so problems are easier to spot before they become confusing user-facing failures.
+Platforms Dashboard brings multiple infrastructure and SaaS providers into one view. It helps identify healthy, degraded, unavailable, or unconfigured dependencies before they become confusing application failures.
 
-## What it monitors
+## Supported platforms
 
-The dashboard currently supports:
+The dashboard currently checks services including:
 
-- Vercel projects and recent deployment health
-- Netlify sites and published deploys
-- Anthropic model availability
-- Firebase and Google Cloud projects
-- AWS account connectivity and common services
-- Agro Monitoring fields
-- EmailJS and Afrihost service reachability
-- Supabase projects and project health
+- Vercel
+- Netlify
+- Anthropic
+- Firebase / Google Cloud
+- AWS
+- Agro Monitoring
+- EmailJS
+- Afrihost
+- Supabase
 
-Each card reports one of these states:
+Each provider is represented with a simple operational state: **Online**, **Warning**, **Error**, or **Setup required**.
 
-- **Online**: the latest provider check succeeded.
-- **Warning**: the provider responded, but access or project health needs attention.
-- **Error**: the provider check failed and dependent features may be affected.
-- **Setup required**: credentials have not been configured for that provider.
+## Key engineering ideas
 
-Click a card to view its metrics, projects, quick links, and setup guide.
+- Multi-provider API integration behind one dashboard
+- Provider-specific health checks and status modelling
+- Server-side handling of provider credentials
+- Clear operational feedback for configured and unconfigured services
+- Project and service drill-down views with quick links
+- Responsive dashboard UI for day-to-day infrastructure monitoring
+
+## Architecture
+
+The application uses a Next.js App Router frontend with React and TypeScript. Provider integrations are kept behind server-side checks so credentials are not exposed to browser code. The dashboard normalizes different provider responses into a common operational status model for the UI.
+
+```text
+Provider APIs
+     |
+     v
+Server-side provider checks
+     |
+     v
+Normalized service status
+     |
+     v
+Next.js / React dashboard
+```
 
 ## Getting started
 
@@ -35,42 +55,31 @@ Click a card to view its metrics, projects, quick links, and setup guide.
 - Node.js 20+
 - npm
 
-### Install and run
+### Install
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open `http://localhost:3000` in your browser.
 
-### Environment variables
+### Configuration
 
-Copy the provider credentials you need into `.env.local`. Providers without credentials remain visible as **Setup required**.
+Provider credentials are supplied through local environment configuration. Only configure the integrations you intend to use; providers without configuration are shown as **Setup required**.
 
-```env
-VERCEL_API_TOKEN=...
-NETLIFY_ACCESS_TOKEN=...
-ANTHROPIC_API_KEY=...
-FIREBASE_SERVICE_ACCOUNT_JSON=...
-AWS_ACCESS_KEY_ID=...
-AWS_SECRET_ACCESS_KEY=...
-AWS_REGION=us-east-1
-AGROMONITORING_API_KEY=...
-SUPABASE_ACCESS_TOKEN=...
-```
-
-EmailJS and Afrihost use reachability checks and do not require API credentials.
-
-## Commands
+## Quality checks
 
 ```bash
-npm run dev      # Start the development server
-npm run lint     # Run ESLint
-npx tsc --noEmit # Run TypeScript validation
-npm run build    # Create a production build
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
 ## Deployment
 
-The application is a Next.js App Router project and can be deployed directly to Vercel. Configure the required environment variables in the Vercel project settings before deploying so server-side provider checks can authenticate in production.
+The project is designed for deployment on Vercel. Configure the required server-side environment values in the deployment platform before enabling the corresponding provider checks.
+
+## Portfolio notes
+
+This project demonstrates practical full-stack engineering around API integration, cloud-service observability, secure configuration, dashboard UX, and normalization of heterogeneous external service responses into a consistent product experience.
