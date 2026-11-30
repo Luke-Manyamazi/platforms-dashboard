@@ -78,7 +78,10 @@ npm run build
 
 ## Deployment
 
-The project is designed for deployment on Vercel. Configure the required server-side environment values in the deployment platform before enabling the corresponding provider checks.
+The dashboard is deployed on Netlify, which builds automatically on every push to `master`.
+
+- **Access control:** `netlify/edge-functions/basic-auth.ts` puts HTTP Basic Auth in front of every route, including pre-rendered pages and `/api`. Set `DASHBOARD_USER` and `DASHBOARD_PASSWORD` in the Netlify environment. If no password is set, the site refuses all requests.
+- **Provider credentials:** set them as Netlify environment variables, not in the repo. Netlify's function runtime reserves `AWS_*` names, so the AWS check also reads `PD_AWS_ACCESS_KEY_ID`, `PD_AWS_SECRET_ACCESS_KEY` and `PD_AWS_REGION`.
 
 ## Portfolio notes
 
