@@ -1,3 +1,7 @@
 [build]
   command = "npm run build"
   publish = ".next"
+
+# Required for Netlify's cloud builds to package Next.js server routes (/api, SSR).
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
