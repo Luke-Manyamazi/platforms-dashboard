@@ -16,12 +16,13 @@ const AWS_SERVICES = [
 ];
 
 export async function fetchAWS(): Promise<PlatformData> {
-  const keyId = process.env.AWS_ACCESS_KEY_ID;
-  const secret = process.env.AWS_SECRET_ACCESS_KEY;
+  // PD_* names are used on hosts like Netlify, whose AWS Lambda runtime reserves AWS_* variables.
+  const keyId = process.env.PD_AWS_ACCESS_KEY_ID ?? process.env.AWS_ACCESS_KEY_ID;
+  const secret = process.env.PD_AWS_SECRET_ACCESS_KEY ?? process.env.AWS_SECRET_ACCESS_KEY;
   if (!keyId || !secret)
-    return unconfigured(META.id, META.name, META.url, META.color, 'AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY');
+    return unconfigured(META.id, META.name, META.url, META.color, 'PD_AWS_ACCESS_KEY_ID + PD_AWS_SECRET_ACCESS_KEY');
 
-  const region = process.env.AWS_REGION ?? 'us-east-1';
+  const region = process.env.PD_AWS_REGION ?? process.env.AWS_REGION ?? 'us-east-1';
 
   try {
     const client = new STSClient({
